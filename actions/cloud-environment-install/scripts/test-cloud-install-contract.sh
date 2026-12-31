@@ -41,13 +41,18 @@ else
 fi
 
 if [[ "${ENFORCE_GIT_TRACKING}" == "true" || "${ENFORCE_GIT_TRACKING}" == "1" ]]; then
-  if git -C "${REPO_ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    if git -C "${REPO_ROOT}" ls-files --error-unmatch .cursor/environment.json >/dev/null 2>&1; then
+  GIT_ROOT="${GITHUB_WORKSPACE:-}"
+  if [[ -z "${GIT_ROOT}" ]] && git -C "${REPO_ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    GIT_ROOT="$(git -C "${REPO_ROOT}" rev-parse --show-toplevel)"
+  fi
+  if [[ -n "${GIT_ROOT}" ]] && git -C "${GIT_ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    ENV_REL="${ENV_JSON#"${GIT_ROOT}"/}"
+    if git -C "${GIT_ROOT}" ls-files --error-unmatch "${ENV_REL}" >/dev/null 2>&1; then
       ok "environment.json is tracked"
     else
-      bad "environment.json is not tracked"
+      bad "environment.json is not tracked (${ENV_REL})"
     fi
-    if git -C "${REPO_ROOT}" check-ignore -q .cursor/environment.json 2>/dev/null; then
+    if git -C "${GIT_ROOT}" check-ignore -q "${ENV_REL}" 2>/dev/null; then
       bad "environment.json is gitignored"
     else
       ok "environment.json is not gitignored"

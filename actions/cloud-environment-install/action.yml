@@ -20,6 +20,10 @@ inputs:
     description: Require .cursor/environment.json to be committed (disable for ephemeral CI fixtures)
     required: false
     default: "true"
+  repo_root:
+    description: Override repository root (e.g. cloud-agents/fixtures/minimal for jmjava/.github dogfood)
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -30,6 +34,7 @@ runs:
         PYTHON_VENV_GUARD: ${{ inputs.python_venv_guard }}
         ENFORCE_GIT_TRACKING: ${{ inputs.enforce_git_tracking }}
         ACTION_DIR: ${{ github.action_path }}
+        REPO_ROOT: ${{ inputs.repo_root != '' && inputs.repo_root || github.workspace }}
       run: bash "${ACTION_DIR}/scripts/test-cloud-install-contract.sh"
 
     - name: Install smoke (skip system deps)
@@ -37,6 +42,7 @@ runs:
       shell: bash
       env:
         ACTION_DIR: ${{ github.action_path }}
+        REPO_ROOT: ${{ inputs.repo_root != '' && inputs.repo_root || github.workspace }}
       run: bash "${ACTION_DIR}/scripts/run-install-smoke.sh"
 
     - name: Full install on ubuntu-latest

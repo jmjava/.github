@@ -14,8 +14,10 @@ if grep -q 'SDLC_INSTALL_SKIP_SYSTEM_DEPS' "${INSTALL_SH}"; then
   export SDLC_INSTALL_SKIP_SYSTEM_DEPS=1
 elif grep -q 'CLOUD_INSTALL_SKIP_SYSTEM_DEPS' "${INSTALL_SH}"; then
   export CLOUD_INSTALL_SKIP_SYSTEM_DEPS=1
+elif grep -q 'PLAYGROUND_INSTALL_SKIP_SYSTEM_DEPS' "${INSTALL_SH}"; then
+  export PLAYGROUND_INSTALL_SKIP_SYSTEM_DEPS=1
 else
-  echo "skip: install.sh has no SDLC_INSTALL_SKIP_SYSTEM_DEPS or CLOUD_INSTALL_SKIP_SYSTEM_DEPS hook"
+  echo "skip: install.sh has no known SKIP_SYSTEM_DEPS hook"
   exit 0
 fi
 

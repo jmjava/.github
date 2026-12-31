@@ -26,8 +26,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Cloud install contract
-        uses: ./actions/cloud-environment-install
+        uses: jmjava/.github/actions/cloud-environment-install@main
         with:
           python_venv_guard: ${{ inputs.python_venv_guard }}
           run_install_smoke: ${{ inputs.run_install_smoke }}
           run_full_install: ${{ inputs.run_full_install }}
+          enforce_git_tracking: "true"

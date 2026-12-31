@@ -7,11 +7,13 @@ on:
       - 'actions/cloud-environment-install/**'
       - 'cloud-agents/fixtures/**'
       - '.github/workflows/test-cloud-environment-action.yml'
+      - '.github/workflows/cloud-environment-install.yml'
   pull_request:
     paths:
       - 'actions/cloud-environment-install/**'
       - 'cloud-agents/fixtures/**'
       - '.github/workflows/test-cloud-environment-action.yml'
+      - '.github/workflows/cloud-environment-install.yml'
 
 permissions:
   contents: read

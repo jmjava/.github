@@ -1,0 +1,33 @@
+name: Cloud environment install (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      python_venv_guard:
+        description: Require python3.12-venv handling in install.sh
+        type: boolean
+        default: false
+      run_install_smoke:
+        description: Run install.sh with skip-system-deps when supported
+        type: boolean
+        default: false
+      run_full_install:
+        description: Run full install.sh on ubuntu-latest
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  cloud-environment-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cloud install contract
+        uses: ./actions/cloud-environment-install
+        with:
+          python_venv_guard: ${{ inputs.python_venv_guard }}
+          run_install_smoke: ${{ inputs.run_install_smoke }}
+          run_full_install: ${{ inputs.run_full_install }}

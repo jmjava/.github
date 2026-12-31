@@ -1,0 +1,5 @@
+{
+  "name": "jmjava-dot-github-fixture",
+  "install": "bash .cursor/install.sh",
+  "agentCanUpdateSnapshot": true
+}

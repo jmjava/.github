@@ -1,6 +1,7 @@
 name: Test cloud-environment-install action
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -24,12 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stage minimal .cursor fixture at repo root
-        run: cp -r cloud-agents/fixtures/minimal/.cursor .
+      - name: Local validation matrix (fixture + ephemeral guard)
+        run: bash cloud-agents/scripts/validate-cloud-environment-ci.sh
 
-      - name: Run composite action (contract + smoke)
+      - name: Run composite action against committed fixture
         uses: ./actions/cloud-environment-install
         with:
           python_venv_guard: "true"
           run_install_smoke: "true"
-          enforce_git_tracking: "false"
+          enforce_git_tracking: "true"
+          repo_root: ${{ github.workspace }}/cloud-agents/fixtures/minimal

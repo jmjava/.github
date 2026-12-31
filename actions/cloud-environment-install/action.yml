@@ -48,4 +48,6 @@ runs:
     - name: Full install on ubuntu-latest
       if: inputs.run_full_install == 'true'
       shell: bash
-      run: bash .cursor/install.sh
+      env:
+        REPO_ROOT: ${{ inputs.repo_root != '' && inputs.repo_root || github.workspace }}
+      run: bash "${REPO_ROOT}/.cursor/install.sh"

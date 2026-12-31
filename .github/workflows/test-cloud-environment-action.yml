@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Local validation matrix (fixture + ephemeral guard)
+        run: bash cloud-agents/scripts/validate-cloud-environment-ci.sh
+
       - name: Run composite action against committed fixture
         uses: ./actions/cloud-environment-install
         with:

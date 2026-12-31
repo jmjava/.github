@@ -57,6 +57,8 @@ if [[ "${ENFORCE_GIT_TRACKING}" == "true" || "${ENFORCE_GIT_TRACKING}" == "1" ]]
     else
       ok "environment.json is not gitignored"
     fi
+  else
+    bad "cannot verify git tracking (not inside a git work tree)"
   fi
 else
   ok "git tracking checks skipped (enforce_git_tracking=false)"

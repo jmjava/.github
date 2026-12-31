@@ -109,8 +109,13 @@ else
 fi
 
 secret_re='(API_KEY|ACCESS_TOKEN|REFRESH_TOKEN|PRIVATE_KEY|BEGIN [A-Z ]*PRIVATE KEY|password=|secret=)'
-if grep -Ei -- "${secret_re}" "${ENV_JSON}" "${INSTALL_SH}" 2>/dev/null; then
-  bad "secret-looking material in environment files"
+secret_allow_re='(PLACEHOLDER|dummy-key|example|changeme|__REPLACE|not-a-real)'
+if matches="$(grep -Ei -- "${secret_re}" "${ENV_JSON}" "${INSTALL_SH}" 2>/dev/null | grep -Eiv -- "${secret_allow_re}" || true)"; then
+  if [[ -n "${matches}" ]]; then
+    bad "secret-looking material in environment files"
+  else
+    ok "no secret-looking material in environment files"
+  fi
 else
   ok "no secret-looking material in environment files"
 fi

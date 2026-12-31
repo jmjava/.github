@@ -36,6 +36,8 @@ Tune flags per repo:
 | `run_install_smoke: true` | `install.sh` supports `SDLC_INSTALL_SKIP_SYSTEM_DEPS=1` or `CLOUD_INSTALL_SKIP_SYSTEM_DEPS=1` |
 | `run_full_install: true` | Heavy: runs full install with apt on every CI run (use sparingly) |
 
+Production repos should leave `enforce_git_tracking` at the default (`true`) so `.cursor/environment.json` stays committed.
+
 ## Composite action only
 
 ```yaml

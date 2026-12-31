@@ -1,0 +1,32 @@
+name: Test cloud-environment-install action
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'actions/cloud-environment-install/**'
+      - 'cloud-agents/fixtures/**'
+      - '.github/workflows/test-cloud-environment-action.yml'
+  pull_request:
+    paths:
+      - 'actions/cloud-environment-install/**'
+      - 'cloud-agents/fixtures/**'
+      - '.github/workflows/test-cloud-environment-action.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage minimal .cursor fixture at repo root
+        run: cp -r cloud-agents/fixtures/minimal/.cursor .
+
+      - name: Run composite action (contract + smoke)
+        uses: ./actions/cloud-environment-install
+        with:
+          python_venv_guard: "true"
+          run_install_smoke: "true"

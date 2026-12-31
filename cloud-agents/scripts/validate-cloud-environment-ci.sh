@@ -42,7 +42,7 @@ if [[ -d /agent/repos/sdlc-spdd-orchestrator/.cursor ]]; then
 fi
 
 run_case "ephemeral copy at repo root must fail when enforce tracking" \
-  bash -c '
+  env ROOT="${ROOT}" FIXTURE="${FIXTURE}" ACTION_SCRIPTS="${ACTION_SCRIPTS}" bash -c '
     set -euo pipefail
     trap "rm -rf \"${ROOT}/.cursor\" \"${ROOT}/.cursor.bak\"" EXIT
     if [[ -d "${ROOT}/.cursor" ]]; then mv "${ROOT}/.cursor" "${ROOT}/.cursor.bak"; fi

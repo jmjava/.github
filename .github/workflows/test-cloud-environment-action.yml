@@ -30,3 +30,4 @@ jobs:
         with:
           python_venv_guard: "true"
           run_install_smoke: "true"
+          enforce_git_tracking: "false"

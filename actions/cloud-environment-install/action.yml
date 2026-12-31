@@ -16,6 +16,10 @@ inputs:
     description: Run full .cursor/install.sh (may apt-get; slower)
     required: false
     default: "false"
+  enforce_git_tracking:
+    description: Require .cursor/environment.json to be committed (disable for ephemeral CI fixtures)
+    required: false
+    default: "true"
 
 runs:
   using: composite
@@ -24,6 +28,7 @@ runs:
       shell: bash
       env:
         PYTHON_VENV_GUARD: ${{ inputs.python_venv_guard }}
+        ENFORCE_GIT_TRACKING: ${{ inputs.enforce_git_tracking }}
         ACTION_DIR: ${{ github.action_path }}
       run: bash "${ACTION_DIR}/scripts/test-cloud-install-contract.sh"
 

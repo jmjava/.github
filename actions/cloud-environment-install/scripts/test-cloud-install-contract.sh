@@ -8,6 +8,7 @@ REPO_ROOT="${REPO_ROOT:-${GITHUB_WORKSPACE:-$(pwd)}}"
 ENV_JSON="${REPO_ROOT}/.cursor/environment.json"
 INSTALL_SH="${REPO_ROOT}/.cursor/install.sh"
 PYTHON_VENV_GUARD="${PYTHON_VENV_GUARD:-false}"
+ENFORCE_GIT_TRACKING="${ENFORCE_GIT_TRACKING:-true}"
 
 pass=0
 fail=0
@@ -39,17 +40,21 @@ else
   bad "environment.json is not valid JSON"
 fi
 
-if git -C "${REPO_ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  if git -C "${REPO_ROOT}" ls-files --error-unmatch .cursor/environment.json >/dev/null 2>&1; then
-    ok "environment.json is tracked"
-  else
-    bad "environment.json is not tracked"
+if [[ "${ENFORCE_GIT_TRACKING}" == "true" || "${ENFORCE_GIT_TRACKING}" == "1" ]]; then
+  if git -C "${REPO_ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    if git -C "${REPO_ROOT}" ls-files --error-unmatch .cursor/environment.json >/dev/null 2>&1; then
+      ok "environment.json is tracked"
+    else
+      bad "environment.json is not tracked"
+    fi
+    if git -C "${REPO_ROOT}" check-ignore -q .cursor/environment.json 2>/dev/null; then
+      bad "environment.json is gitignored"
+    else
+      ok "environment.json is not gitignored"
+    fi
   fi
-  if git -C "${REPO_ROOT}" check-ignore -q .cursor/environment.json 2>/dev/null; then
-    bad "environment.json is gitignored"
-  else
-    ok "environment.json is not gitignored"
-  fi
+else
+  ok "git tracking checks skipped (enforce_git_tracking=false)"
 fi
 
 eval "$(python3 - "${ENV_JSON}" << 'PY'
